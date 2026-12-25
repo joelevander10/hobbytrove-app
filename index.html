@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hobbytrove harga cetak 3D</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#8a2420"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hobbytrove"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2)}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181112);--ink:light-dark(#211516,#f6eeed);--dim:light-dark(#6b5556,#b9a5a4);--soft:light-dark(#f6eeed,#251b1c);--line:light-dark(#dccbca,#443335);--red:#8a2420;--link:light-dark(#8a2420,#ff9d92);--ok:light-dark(#1c6b3a,#7fd69c);--warn:light-dark(#8a5200,#ffc24d);--bad:light-dark(#b3150c,#ff8a80);--field:light-dark(#fff,#181112)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:26px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;font-weight:600;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--link)}button:disabled{opacity:.5;cursor:default}
+.main{background:var(--red);border-color:var(--red);color:#fff}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+label{display:block;font-size:14px;font-weight:500}label>input,label>select{margin-top:4px;font-size:16px;font-weight:400}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{color:var(--dim);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:12px 0}
+header img{height:52px;width:auto}header h1{font-size:32px;flex:1 1 200px}
+nav{display:flex;gap:4px;margin-inline-start:-10px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px;min-height:44px;border-bottom:4px solid transparent}nav a[aria-current]{border-color:#ffb300}
+header{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+<header><div class="wrap"><img src="logo.png" alt="Hobbytrove" width="57" height="52"><h1>Hitung harga cetak 3D</h1>
+<nav><a href="#hitung" aria-current="page">Hitung</a><a href="#riwayat">Riwayat</a><a href="#harga">Atur harga</a></nav><button id="install" hidden style="background:#fff;color:#8a2420;border-color:#fff;margin-bottom:6px">Pasang sebagai app</button></div></header>
+
+<style>
+#v-hitung{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+.stage{background:#2a1d1e;color:#fff;position:relative}
+#cv{display:block;width:100%;height:clamp(300px,52vh,520px);touch-action:pan-y;cursor:grab}
+#dims{position:absolute;left:16px;top:12px;font-weight:600;pointer-events:none;text-shadow:0 1px 3px #000}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}#zoom button,.tools button{background:#3d2c2d;border-color:#5c4547;color:#fff}#zoom button{width:44px;padding:0;font-size:22px}
+.tools{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px}.tools button{flex:1 1 auto;font-size:15px;padding-inline:10px}
+#msg{position:absolute;inset:0 0 auto;height:clamp(300px,52vh,520px);display:grid;place-content:center;text-align:center;padding:60px 24px;pointer-events:none}
+.read{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;background:var(--red);color:#fff}.read>div{padding:12px 16px}.read .big{font-size:clamp(23px,5vw,36px);white-space:nowrap}.read span{font-size:14px}
+#files{display:flex;gap:8px;overflow-x:auto;padding:14px 16px}#files button{flex:none;max-width:230px}#files button b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}#files [aria-pressed=true]{border:2px solid var(--link)}
+.pad{padding:18px max(16px,3vw) 26px}.side{background:var(--soft);min-height:100%}.side section+section{border-top:1px solid var(--line)}
+section h2{margin-bottom:12px}
+.verdict{display:block;padding:12px 16px;color:#fff;font-weight:700;border-radius:6px;margin-bottom:6px}.verdict.ok{background:#1c6b3a}.verdict.warn{background:#ffb300;color:#211516}.verdict.bad{background:#b3150c}
+#checks{list-style:none;margin:0;padding:0}#checks li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}#checks li>b{font-size:14px}#checks .row{grid-column:2;margin-top:4px}
+.ok>b{color:var(--ok)}.warn>b{color:var(--warn)}.bad>b{color:var(--bad)}.info>b{color:var(--dim)}
+#sum div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}#sum .big{font-size:40px;padding:12px 0 4px;border-top:2px solid var(--ink);margin-top:6px}#sum div>span:first-child{overflow-wrap:anywhere}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}details summary::after{content:'';width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(225deg)}
+.drop{outline:4px dashed #ffb300;outline-offset:-8px}
+@media(max-width:820px){#v-hitung{grid-template-columns:minmax(0,1fr)}#cv,#msg{height:300px}}
+</style>
+<main id="v-hitung">
+<div>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="Model 3D di plat cetak. Geser untuk memutar."></canvas><div id="dims"></div>
+    <div id="zoom"><button id="zin" aria-label="Perbesar">+</button><button id="zout" aria-label="Perkecil">−</button></div>
+    <div id="msg"><p><b>Belum ada file</b><br>Tambah file STL untuk mulai menghitung.</p></div>
+    <div class="tools" id="tools"><button id="t-best">Posisi terbaik</button><button id="t-x">Putar depan</button><button id="t-y">Putar samping</button><button id="t-z">Putar datar</button></div></div>
+  <div class="read" aria-live="polite"><div><span>Harga part ini</span><div class="big" id="r-price">–</div></div><div><span>Berat</span><div class="big" id="r-g">–</div></div><div><span>Waktu</span><div class="big" id="r-t">–</div></div></div>
+  <div id="files"></div><input type="file" id="file" accept=".stl,model/stl,application/octet-stream" multiple hidden>
+  <p class="dim" id="note" style="padding:0 16px" role="status"></p>
+  <section class="pad"><h2>Cek file sebelum cetak</h2><span id="verdict" class="verdict" hidden></span><ul id="checks"></ul></section>
+</div>
+<div class="side">
+  <section class="pad" id="opt"><h2>Pengaturan cetak</h2>
+    <div class="g2">
+      <label>Material<select id="i-mat"></select></label><label>Warna<select id="i-color"></select></label>
+      <label>Jumlah (pcs)<input id="i-qty" type="number" inputmode="numeric" min="1" step="1"></label><label>Skala (%)<input id="i-scale" type="number" inputmode="decimal" min="1" step="any"></label>
+      <label>Infill (%)<input id="i-infill" type="number" inputmode="numeric" min="0" max="100"></label><label>Jumlah dinding<select id="i-walls"><option>2<option>3<option>4<option>6</select></label>
+      <label>Tebal layer<select id="i-layer"><option value="0.12">0,12 mm halus<option value="0.16">0,16 mm<option value="0.2">0,20 mm standar<option value="0.28">0,28 mm cepat</select></label><label>Support<select id="i-sup"><option value="1">Material sama<option value="2">Material support (nozzle kanan)<option value="0">Tanpa support</select></label>
+    </div>
+    <details id="d-real"><summary>Sudah di-slice? Pakai angka Bambu Studio</summary><div class="g2"><label>Berat total (gram)<input id="i-rg" type="number" inputmode="decimal" min="0" step="any"></label><label>Waktu total (jam)<input id="i-rh" type="number" inputmode="decimal" min="0" step="any"></label></div><p class="dim" style="margin-top:6px">Isi angka untuk semua pcs part ini. Harga langsung mengikuti angka ini, bukan estimasi.</p></details>
+    <button id="del" style="margin-top:10px">Hapus part ini</button>
+  </section>
+  <section class="pad"><h2>Penawaran</h2>
+    <div class="g2"><label>Nama pelanggan<input id="o-name" autocomplete="off"></label><label>Desain / finishing (Rp)<input id="o-extra" type="number" inputmode="numeric" min="0"></label><label>Ongkir (Rp)<input id="o-ship" type="number" inputmode="numeric" min="0"></label><label>Diskon (%)<input id="o-disc" type="number" inputmode="decimal" min="0" max="100"></label></div>
+    <div id="sum" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:12px"><a class="btn main" id="wa" target="_blank" rel="noopener">Kirim via WhatsApp</a><button id="copy">Salin teks</button><button id="save">Simpan ke riwayat</button></div>
+    <p class="dim" id="o-msg" role="status" style="margin-top:8px"></p>
+  </section>
+</div>
+</main>
+
+<style>
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--soft)}#kpi>div{padding:16px}#kpi .big{font-size:36px}
+.job{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr);gap:10px 20px;padding:16px 0;border-bottom:1px solid var(--line)}.job b{overflow-wrap:anywhere}.job .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+#sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px}
+</style>
+<main id="v-riwayat" hidden><div id="kpi"></div><div class="wrap" style="padding-block:22px 48px">
+  <div class="row" style="justify-content:space-between"><h2>Riwayat cetakan</h2><button id="csv" hidden>Unduh CSV</button></div>
+  <p style="max-width:68ch;margin-top:8px">Setelah selesai cetak, isi berat dan waktu aslinya. Mulai dari 3 cetakan berhasil, estimasi baru otomatis dikoreksi dari data ini.</p>
+  <p class="dim" id="h-msg" role="status" style="margin-top:6px"></p><div id="jobs"></div></div></main>
+<main id="v-harga" hidden><div class="wrap" style="padding-block:24px 48px"><div id="sets"></div>
+  <div class="row" style="margin-top:22px"><button class="main" id="s-save">Simpan pengaturan</button><button id="s-reset">Kembalikan awal</button><span class="dim" id="s-msg" role="status"></span></div></div></main>
+
+<script>window.HT_APP = true; if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.storage?.persist?.();</script>
+<script src="geo.js"></script>
+<script src="three.min.js"></script>
+<script src="app.js"></script>
+</body></html>
